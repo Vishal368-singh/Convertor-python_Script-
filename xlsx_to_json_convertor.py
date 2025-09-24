@@ -4,8 +4,8 @@ import json
 from datetime import datetime
 
 # ===== CONFIG =====
-INPUT_FILE = "List of Projects.xlsx"      # Your Excel file
-OUTPUT_FILE = "projects_mongo_insert.json"  # Output JSON file
+INPUT_FILE = "Your_Excel_File_Name.xlsx"      # Your Excel file
+OUTPUT_FILE = "Output_JSON_Format.json"  # Output JSON file
 SHEET_NAME = "Sheet1"                     
 
 # Load Excel
@@ -22,6 +22,8 @@ for _, row in grouped.iterrows():
     oid = uuid.uuid4().hex[:24]
 
     record = {
+
+        #Put the column names which to map into json cols
         "_id": {"$oid": oid},
         "projectName": row["Project"],
         "client": row["Client"],
@@ -31,6 +33,7 @@ for _, row in grouped.iterrows():
         "createdAt": {"$date": {"$numberLong": str(now_timestamp)}},
         "updatedAt": {"$date": {"$numberLong": str(now_timestamp)}},
         "__v": {"$numberInt": "0"},
+        
     }
     records.append(record)
 
@@ -38,4 +41,5 @@ for _, row in grouped.iterrows():
 with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
     json.dump(records, f, indent=2, ensure_ascii=False)
 
-print(f"✅ JSON file created: {OUTPUT_FILE}")
+print(f"JSON file created: {OUTPUT_FILE}")
+
